@@ -5,7 +5,7 @@ from mcp.server.auth.middleware.bearer_auth import AuthenticatedUser
 from litellm.proxy._types import UserAPIKeyAuth
 
 if TYPE_CHECKING:
-    from opentelemetry.trace import SpanContext
+    from opentelemetry.trace import Span
 
 
 class MCPAuthenticatedUser(AuthenticatedUser):
@@ -33,7 +33,7 @@ class MCPAuthenticatedUser(AuthenticatedUser):
         mcp_protocol_version: Optional[str] = None,
         raw_headers: Optional[Dict[str, str]] = None,
         client_ip: Optional[str] = None,
-        transport_span_context: Optional["SpanContext"] = None,
+        transport_span: Optional["Span"] = None,
     ):
         self.user_api_key_auth = user_api_key_auth
         self.mcp_auth_header = mcp_auth_header
@@ -43,4 +43,4 @@ class MCPAuthenticatedUser(AuthenticatedUser):
         self.oauth2_headers = oauth2_headers
         self.raw_headers = raw_headers
         self.client_ip = client_ip
-        self.transport_span_context = transport_span_context
+        self.transport_span = transport_span
